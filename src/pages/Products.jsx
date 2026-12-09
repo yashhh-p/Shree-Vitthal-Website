@@ -414,10 +414,10 @@ export default function Products() {
             {active === "laboratory" && (
               <div className="pt-panel" role="tabpanel" id="panel-laboratory" aria-labelledby="tab-laboratory">
                 <div className="pt-lab">
-                  <div className="pt-lab-photo">
+                  <Reveal className="pt-lab-photo">
                     <LabArt />
-                  </div>
-                  <div className="pt-lab-copy">
+                  </Reveal>
+                  <Reveal className="pt-lab-copy">
                     <h3>In-House Testing Lab</h3>
                     <p>
                       Our company has always aspired to deliver flawless quality of material to
@@ -435,16 +435,16 @@ export default function Products() {
                       required across chemical fields, offering high peak capacity and the
                       ability to separate hundreds of compounds efficiently.
                     </p>
-                  </div>
+                  </Reveal>
                 </div>
-                <ul className="pt-tools">
+                <Reveal as="ul" className="pt-tools">
                   {labTools.map((t, i) => (
                     <li key={t.name} style={{ "--i": i }}>
                       <b>{t.name}</b>
                       <span>{t.note}</span>
                     </li>
                   ))}
-                </ul>
+                </Reveal>
               </div>
             )}
           </div>
@@ -452,7 +452,7 @@ export default function Products() {
       </section>
 
       <section className="on-blue section-tight center">
-        <div className="wrap">
+        <Reveal className="wrap">
           <h2>Need a quote for bulk DEP supply?</h2>
           <p style={{ margin: "0 auto 20px" }}>
             Share your quantity, packaging preference and delivery location — we'll respond
@@ -461,7 +461,7 @@ export default function Products() {
           <Link to="/contact" className="btn btn-amber">
             Contact Our Sales Team
           </Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

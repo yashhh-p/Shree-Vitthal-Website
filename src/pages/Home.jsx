@@ -30,7 +30,7 @@ const captions = [
 function Stat({ end, suffix = "", label, decimals = 0 }) {
   const [ref, value] = useCountUp(end, { decimals });
   return (
-    <div className="stat" ref={ref}>
+    <div className="stat reveal" ref={ref} data-reveal>
       <b>
         {value}
         {suffix}
@@ -92,6 +92,9 @@ export default function Home() {
               </Link>
             </div>
           </div>
+          <a className="hero-scroll-cue" href="#home-intro" aria-label="Scroll to company introduction">
+            <span />
+          </a>
         </div>
 
         <div className="hero-dots">
@@ -110,7 +113,7 @@ export default function Home() {
         <div className="hero-stats">
           <div className="wrap">
             <Stat end={2011} label="Year established" />
-            <div className="stat">
+            <div className="stat reveal" data-reveal>
               <b>ISO 9001:2015</b>
               <span>Quality certified</span>
             </div>
@@ -120,7 +123,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section id="home-intro">
         <div className="wrap intro-grid">
           <Reveal className="intro-figure">
             <img src="/images/hero/plant-tanks.jpg" alt="Shree Vitthal Chemicals manufacturing and storage facility near Karad" />

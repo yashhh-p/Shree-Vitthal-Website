@@ -32,14 +32,27 @@ export default function Header() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const root = document.documentElement;
+    const onScroll = () => {
+      const maxScroll = Math.max(root.scrollHeight - window.innerHeight, 0);
+      const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+      root.style.setProperty("--scroll-progress", String(progress));
+      setScrolled(window.scrollY > 12);
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      root.style.removeProperty("--scroll-progress");
+    };
   }, []);
 
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="topbar">
         <div className="wrap topbar-row">
           <div className="topbar-info">

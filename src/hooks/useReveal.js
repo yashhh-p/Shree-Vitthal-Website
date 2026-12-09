@@ -40,7 +40,7 @@ export function useReveal(deps = []) {
       const siblingReveals = Array.from(el.parentElement?.children ?? [])
         .filter((sibling) => sibling.hasAttribute("data-reveal"));
       const index = Math.max(0, siblingReveals.indexOf(el));
-      el.style.setProperty("--reveal-delay", `${Math.min(index * 85, 425)}ms`);
+      el.style.setProperty("--reveal-delay", `${Math.min(index * 90, 450)}ms`);
       observer.observe(el);
     });
 

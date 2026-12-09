@@ -138,6 +138,12 @@ export default function Login({ initialView = "signin" }) {
     <section className="account-portal">
       <div className="wrap">
         <header className="account-portal-heading">
+          <div className="account-portal-logo-badge">
+            <img
+              src="/images/logo.png"
+              alt="Shree Vitthal Chemicals — Manufacturer of Di-Ethyl Phthalate (DEP) & Fine Chemicals"
+            />
+          </div>
           <div className="account-portal-eyebrow">— ACCOUNT PORTAL —</div>
           <h1>
             {isSignUp ? (
