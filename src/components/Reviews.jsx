@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Reveal from "./Reveal.jsx";
 import { approvedReviews } from "../data/reviews.js";
+import { useReveal } from "../hooks/useReveal.js";
 import useAuth from "../hooks/useAuth.js";
 import { supabase } from "../lib/supabase.js";
 
@@ -207,9 +208,10 @@ export default function Reviews() {
       key: `static-${index}`,
     })),
   ];
+  const revealRef = useReveal([all.length]);
 
   return (
-    <section className="on-blue">
+    <section className="on-blue" ref={revealRef}>
       <div className="wrap">
         <Reveal className="section-head">
           <h2>What Our Clients Say</h2>
@@ -220,7 +222,7 @@ export default function Reviews() {
 
         <div className="testi-grid">
           {all.map((t, i) => (
-            <div key={t.key} className="testi-card review-in" style={{ "--i": i }}>
+            <Reveal key={t.key} className="testi-card">
               <span className="quote-mark">&#8220;</span>
               {t.rating > 0 && <Stars value={t.rating} />}
               <p>{t.text}</p>
@@ -228,7 +230,7 @@ export default function Reviews() {
                 {t.name}
                 {t.company ? <small> · {t.company}</small> : null}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
         {loading && <p className="reviews-feedback" role="status">Loading approved reviews…</p>}

@@ -142,7 +142,7 @@ export default function About() {
           </Reveal>
 
           <div className="ab-values-grid">
-            <div className="ab-tabs" role="group" aria-label="Company values">
+            <Reveal className="ab-tabs" role="group" aria-label="Company values">
               {pillars.map((it, i) => (
                 <button
                   key={it.id}
@@ -157,9 +157,9 @@ export default function About() {
                   {it.tab}
                 </button>
               ))}
-            </div>
+            </Reveal>
 
-            <div className="ab-panel" id="ab-panel" aria-live="polite">
+            <Reveal className="ab-panel" id="ab-panel" aria-live="polite">
               <div className="ab-panel-body" key={p.id}>
                 <p className="ab-lead">{p.lead}</p>
                 <p className="ab-body">{p.body}</p>
@@ -171,7 +171,7 @@ export default function About() {
                   </ul>
                 )}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

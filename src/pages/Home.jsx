@@ -45,6 +45,7 @@ export default function Home() {
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
     const id = setInterval(() => setSlide((s) => (s + 1) % slides.length), 5500);
     return () => clearInterval(id);
   }, []);

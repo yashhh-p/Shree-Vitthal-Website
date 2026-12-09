@@ -15,6 +15,15 @@ export function useReveal(deps = []) {
     const els = root.querySelectorAll("[data-reveal]");
     if (!els.length) return;
 
+    const showAll = () => els.forEach((el) => el.classList.add("is-visible"));
+    if (
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      showAll();
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -27,8 +36,11 @@ export function useReveal(deps = []) {
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
 
-    els.forEach((el, i) => {
-      el.style.setProperty("--reveal-delay", `${Math.min(i * 60, 360)}ms`);
+    els.forEach((el) => {
+      const siblingReveals = Array.from(el.parentElement?.children ?? [])
+        .filter((sibling) => sibling.hasAttribute("data-reveal"));
+      const index = Math.max(0, siblingReveals.indexOf(el));
+      el.style.setProperty("--reveal-delay", `${Math.min(index * 85, 425)}ms`);
       observer.observe(el);
     });
 

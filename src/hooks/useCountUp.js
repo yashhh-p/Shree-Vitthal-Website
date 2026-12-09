@@ -10,6 +10,15 @@ export function useCountUp(end, { duration = 1400, decimals = 0 } = {}) {
     const el = ref.current;
     if (!el) return;
 
+    if (
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      setValue(end);
+      return;
+    }
+
+    let frame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
@@ -19,17 +28,20 @@ export function useCountUp(end, { duration = 1400, decimals = 0 } = {}) {
             const progress = Math.min((now - start) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             setValue(end * eased);
-            if (progress < 1) requestAnimationFrame(tick);
+            if (progress < 1) frame = requestAnimationFrame(tick);
             else setValue(end);
           };
-          requestAnimationFrame(tick);
+          frame = requestAnimationFrame(tick);
           observer.disconnect();
         }
       },
       { threshold: 0.4 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [end, duration]);
 
   const display = decimals > 0 ? value.toFixed(decimals) : Math.round(value);

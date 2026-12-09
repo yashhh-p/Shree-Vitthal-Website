@@ -208,12 +208,12 @@ const Heading = ({ children }) => (
 );
 
 export default function Products() {
-  const containerRef = useReveal([]);
   const initial = () => {
     const h = typeof window !== "undefined" ? window.location.hash.replace("#", "") : "";
     return tabs.some((t) => t.id === h) ? h : "specs";
   };
   const [active, setActive] = useState(initial);
+  const containerRef = useReveal([active]);
   const btns = useRef({});
   const [ind, setInd] = useState({ left: 0, width: 0 });
 
@@ -316,11 +316,11 @@ export default function Products() {
               <div className="pt-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs">
                 <div className="pt-glance">
                   {glance.map((g, i) => (
-                    <div className="pt-glance-card" key={g.label} style={{ "--i": i, "--m": `${g.meter}%` }}>
+                    <Reveal className="pt-glance-card" key={g.label} style={{ "--i": i, "--m": `${g.meter}%` }}>
                       <span className="pt-glance-label">{g.label}</span>
                       <b>{g.value}<small>{g.unit}</small></b>
                       <i className="pt-meter" aria-hidden="true" />
-                    </div>
+                    </Reveal>
                   ))}
                 </div>
                 <div className="table-scroll">
@@ -350,14 +350,14 @@ export default function Products() {
                 <p>We supply DEP in HDPE barrels, MS and GI drums. Size and specifications are given below.</p>
                 <div className="pt-pack-grid">
                   {packOptions.map((p, i) => (
-                    <article className="pt-pack" key={p.key} style={{ "--i": i }}>
+                    <Reveal as="article" className="pt-pack" key={p.key} style={{ "--i": i }}>
                       <PackArt item={p} />
                       <div className="pt-pack-body">
                         <h4>{p.title}</h4>
                         <div className="pt-pack-big">{p.big}</div>
                         {p.items.length > 0 && <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>}
                       </div>
-                    </article>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -367,7 +367,7 @@ export default function Products() {
             {active === "testimony" && (
               <div className="pt-panel pt-testimony" role="tabpanel" id="panel-testimony" aria-labelledby="tab-testimony">
                 <Heading>Testimony Reports</Heading>
-                <div className="pt-report-row">
+                <div className="pt-report-row reveal" data-reveal>
                   {reports.map((r, i) => <ReportCard key={r.title} r={r} i={i} />)}
                 </div>
               </div>
@@ -391,7 +391,7 @@ export default function Products() {
                 <p>Di Ethyl Phthalate is used as:</p>
                 <div className="pt-apps">
                   {applications.map((a, i) => (
-                    <div className={`pt-app ${a.photo ? "has-photo" : ""}`} key={a.title} style={{ "--i": i }}>
+                    <Reveal className={`pt-app ${a.photo ? "has-photo" : ""}`} key={a.title} style={{ "--i": i }}>
                       {a.photo && (
                         <div className="pt-app-photo">
                           <img src={a.photo} alt={`${a.title} — application of Di Ethyl Phthalate`} loading="lazy" style={a.pos ? { objectPosition: a.pos } : undefined} />
@@ -404,7 +404,7 @@ export default function Products() {
                         <h4>{a.title}</h4>
                         <p>{a.text}</p>
                       </div>
-                    </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
