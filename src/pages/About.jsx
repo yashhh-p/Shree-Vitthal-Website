@@ -80,9 +80,9 @@ export default function About() {
               <Link to="/">HOME</Link> / ABOUT US
             </div>
             <h1 className="ab-title" aria-label="About Us">
-              <span className="ab-title-line"><span>About</span></span>
-              <span className="ab-title-line"><span>Us</span></span>
+              <span className="ab-title-line"><span>About <em>Us</em></span></span>
             </h1>
+            <p className="ab-hero-subtitle">To become a global champion in our sector.</p>
           </div>
           <DepMolecule />
         </div>
