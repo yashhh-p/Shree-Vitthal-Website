@@ -12,7 +12,6 @@ import Products from "./pages/Products.jsx";
 import Certificates from "./pages/Certificates.jsx";
 import Contact from "./pages/Contact.jsx";
 import Login from "./pages/Login.jsx";
-import Register from "./pages/Register.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
 import CustomerDashboard from "./pages/CustomerDashboard.jsx";
@@ -40,7 +39,7 @@ export default function App() {
           <Route path="/certificates" element={<Certificates />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/register" element={<Login initialView="signup" />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route

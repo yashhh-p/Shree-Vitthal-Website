@@ -107,18 +107,11 @@ export default function Header() {
                     </li>
                   </>
                 ) : (
-                  <>
-                    <li>
-                      <NavLink to="/login" onClick={() => setNavOpen(false)}>
-                        Login
-                      </NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/register" onClick={() => setNavOpen(false)}>
-                        Register
-                      </NavLink>
-                    </li>
-                  </>
+                  <li>
+                    <NavLink to="/login" onClick={() => setNavOpen(false)}>
+                      Login / Sign Up
+                    </NavLink>
+                  </li>
                 )
               )}
               <li>
